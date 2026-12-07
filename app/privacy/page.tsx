@@ -22,7 +22,7 @@ export default function Privacy() {
           data. Let&apos;s break it down.
         </p>
 
-        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight transition-colors">
+        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
           What I Collect (Spoiler: Not Much)
         </h2>
 
@@ -49,7 +49,7 @@ export default function Privacy() {
           you send my way.
         </p>
 
-        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight transition-colors">
+        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
           What I Do With It
         </h2>
         <p className="leading-7 [&:not(:first-child)]:mt-6">
@@ -57,7 +57,7 @@ export default function Privacy() {
           site better. No selling, no sharing, no spam - promise! 🤞
         </p>
 
-        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight transition-colors">
+        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
           Security Talk
         </h2>
         <p className="leading-7 [&:not(:first-child)]:mt-6">
@@ -65,7 +65,7 @@ export default function Privacy() {
           Don&apos;t share any state secrets in the contact form, okay? 😉
         </p>
 
-        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight transition-colors">
+        <h2 className="mt-10 scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
           Questions?
         </h2>
         <p className="leading-7 [&:not(:first-child)]:mt-6">

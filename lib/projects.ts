@@ -1,5 +1,9 @@
 export interface Project {
   image?: string;
+  /** Thumbnail used in dark mode, when it differs from `image`. */
+  imageDark?: string;
+  /** Show the thumbnail whole instead of cropping it to fill (artwork on a transparent background). */
+  imageContain?: boolean;
   languages: string[];
   name: string;
   description: string;
@@ -13,12 +17,92 @@ export interface Project {
 
 export interface ProjectImage {
   src: string;
+  /** Dark-mode variant of `src`. */
+  srcDark?: string;
+  /** Artwork with its own transparent backdrop: no border around it. */
+  bare?: boolean;
   width: number;
   height: number;
   alt: string;
 }
 
 export const projects: Project[] = [
+  {
+    image: "/projects/job-hunt/00-hero-light.webp",
+    imageDark: "/projects/job-hunt/00-hero-dark.webp",
+    imageContain: true,
+    languages: [
+      "TypeScript",
+      "Node.js",
+      "MCP",
+      "React",
+      "Tailwind",
+      "SQLite",
+      "Playwright",
+    ],
+    name: "Job Hunt",
+    description:
+      "A Claude Code plugin that searches jobs, scores them against your profile, tailors your resume, fills applications up to the review page, and drafts outreach for your approval.",
+    images: [
+      {
+        src: "/projects/job-hunt/00-hero-light.webp",
+        srcDark: "/projects/job-hunt/00-hero-dark.webp",
+        bare: true,
+        width: 1800,
+        height: 1231,
+        alt: "Job Hunt dashboard on desktop showing the Board, with a phone in front showing the Chat page answering which certifications and languages to learn",
+      },
+      {
+        src: "/projects/job-hunt/01-board.webp",
+        width: 1800,
+        height: 926,
+        alt: "Job Hunt Board with applications in columns from Campaign started to Offer, each card showing a fit score and the next move",
+      },
+      {
+        src: "/projects/job-hunt/02-outreach.webp",
+        width: 1800,
+        height: 926,
+        alt: "Job Hunt Outreach tab with the queue of replies and an open thread with a draft waiting for approval",
+      },
+      {
+        src: "/projects/job-hunt/03-campaigns.webp",
+        width: 1800,
+        height: 926,
+        alt: "Job Hunt Campaigns tab with one card per company showing targets, contacted, accepted and replied counts",
+      },
+      {
+        src: "/projects/job-hunt/04-insights.webp",
+        width: 1800,
+        height: 926,
+        alt: "Job Hunt Insights tab with accept and reply rates and a send-time heatmap",
+      },
+      {
+        src: "/projects/job-hunt/05-people.webp",
+        width: 1800,
+        height: 847,
+        alt: "Job Hunt People tab with a searchable table of contacts, their status and a fit score",
+      },
+      {
+        src: "/projects/job-hunt/06-board-dark.webp",
+        width: 1800,
+        height: 926,
+        alt: "Job Hunt Board in dark mode",
+      },
+      {
+        src: "/projects/job-hunt/07-outreach-phone.webp",
+        width: 600,
+        height: 1231,
+        alt: "Job Hunt Outreach tab at phone width",
+      },
+    ],
+    highlights: [
+      "Plugin, MCP server and local React dashboard, all TypeScript on Node 22, with data in a SQLite file on your machine.",
+      "A human gate on every send: drafts stay drafts until approved, and the approval is bound to the exact text.",
+      "Hard daily and weekly caps enforced in the tools, not the prompt, and over 3,600 vitest tests with CI on every PR.",
+    ],
+    source: "https://github.com/misaid/Job-Hunt",
+    featured: true,
+  },
   {
     image: "/projects/gmk87/01-lighting-rainbow.webp",
     languages: [
@@ -294,7 +378,6 @@ export const projects: Project[] = [
     ],
     source: "https://github.com/misaid/genshop",
     live: "https://shop.msaid.dev/",
-    featured: true,
   },
   {
     image: "https://moprojects.s3.us-east-2.amazonaws.com/portfolio/holos.png",

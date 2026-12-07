@@ -18,6 +18,11 @@ export default function ProjectCarousel({
   const [endReached, setEndReached] = useState(false);
 
   const portrait = images.every((im) => im.height > im.width);
+  // Landscape slides share the tallest picture's ratio: nothing is cropped and the
+  // carousel never changes height between slides.
+  const slideRatio = Math.min(
+    ...images.map((im) => im.width / im.height).filter((r) => r >= 1),
+  );
   const many = images.length > 1;
   const last = images.length - 1;
 
@@ -81,7 +86,7 @@ export default function ProjectCarousel({
   }, [last]);
 
   const arrowClass =
-    "absolute top-1/2 -translate-y-1/2 size-8 rounded-full bg-background/80 hidden sm:inline-flex opacity-0 transition-opacity duration-150";
+    "absolute top-1/2 -translate-y-1/2 size-8 rounded-full bg-background/80 hidden sm:inline-flex opacity-0 [@media(hover:none)]:opacity-100 transition-[opacity,transform,background-color,color] duration-150 ease-out-strong";
   const atStart = index === 0;
   const atEnd = index === last || endReached;
 
@@ -99,29 +104,50 @@ export default function ProjectCarousel({
         <div
           ref={track}
           className={`relative flex overflow-x-auto overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-            portrait ? "gap-3" : "rounded-lg border"
+            portrait ? "gap-3" : ""
           }`}
         >
           {images.map((im, i) => (
             <div
               key={im.src}
-              className={`relative shrink-0 snap-always bg-muted ${
+              className={`relative shrink-0 snap-always ${
                 portrait
                   ? "basis-1/2 sm:basis-1/3 aspect-[389/864] snap-start rounded-lg overflow-hidden border"
-                  : "w-full aspect-[16/10] snap-center"
+                  : "w-full snap-center grid place-items-center"
               }`}
+              style={portrait ? undefined : { aspectRatio: slideRatio, maxHeight: "42dvh" }}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${images.length}`}
             >
-              <Image
-                src={im.src}
-                alt={im.alt}
-                fill
-                sizes={portrait ? "(max-width: 640px) 50vw, 256px" : "(max-width: 896px) 100vw, 832px"}
-                loading={Math.abs(i - index) <= 1 ? "eager" : "lazy"}
-                className="object-contain"
-              />
+              {portrait ? (
+                <Image
+                  src={im.src}
+                  alt={im.alt}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 256px"
+                  loading={Math.abs(i - index) <= 1 ? "eager" : "lazy"}
+                  className="object-contain"
+                />
+              ) : (
+                // Natural aspect ratio, so the border hugs the picture and any
+                // spare room in the slide stays transparent.
+                [
+                  { src: im.src, cls: im.srcDark ? "dark:hidden" : "" },
+                  ...(im.srcDark ? [{ src: im.srcDark, cls: "hidden dark:block" }] : []),
+                ].map((v) => (
+                  <Image
+                    key={v.src}
+                    src={v.src}
+                    alt={im.alt}
+                    width={im.width}
+                    height={im.height}
+                    sizes="(max-width: 896px) 100vw, 832px"
+                    loading={Math.abs(i - index) <= 1 ? "eager" : "lazy"}
+                    className={`h-auto max-h-[42dvh] w-auto max-w-full ${im.bare ? "" : "rounded-lg border"} ${v.cls}`}
+                  />
+                ))
+              )}
             </div>
           ))}
         </div>
@@ -131,7 +157,7 @@ export default function ProjectCarousel({
               type="button"
               variant="outline"
               size="icon"
-              className={`${arrowClass} left-2 ${atStart ? "group-hover:opacity-40 focus-visible:opacity-40 pointer-events-none" : "group-hover:opacity-100 focus-visible:opacity-100"}`}
+              className={`${arrowClass} left-2 ${atStart ? "group-hover:opacity-40 focus-visible:opacity-40 [@media(hover:none)]:opacity-40 pointer-events-none" : "group-hover:opacity-100 focus-visible:opacity-100"}`}
               onClick={() => goTo(target.current - 1)}
               aria-disabled={atStart}
               aria-label="Previous image"
@@ -142,7 +168,7 @@ export default function ProjectCarousel({
               type="button"
               variant="outline"
               size="icon"
-              className={`${arrowClass} right-2 ${atEnd ? "group-hover:opacity-40 focus-visible:opacity-40 pointer-events-none" : "group-hover:opacity-100 focus-visible:opacity-100"}`}
+              className={`${arrowClass} right-2 ${atEnd ? "group-hover:opacity-40 focus-visible:opacity-40 [@media(hover:none)]:opacity-40 pointer-events-none" : "group-hover:opacity-100 focus-visible:opacity-100"}`}
               onClick={() => goTo(target.current + 1)}
               aria-disabled={atEnd}
               aria-label="Next image"
@@ -164,7 +190,7 @@ export default function ProjectCarousel({
               className="size-6 grid place-items-center"
             >
               <span
-                className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out ${
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out-strong ${
                   i === index ? "w-4 bg-foreground" : "w-1.5 bg-muted-foreground/40"
                 }`}
               />

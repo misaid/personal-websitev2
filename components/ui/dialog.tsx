@@ -15,12 +15,16 @@ const DialogClose = DialogPrimitive.Close
 
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> & { morph?: boolean }
+>(({ className, morph = false, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
+    forceMount={morph ? true : undefined}
     className={cn(
-      "fixed inset-0 z-50 bg-black/50 dark:bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-200 data-[state=closed]:duration-150",
+      "fixed inset-0 z-50 bg-black/50 dark:bg-black/70 backdrop-blur-[2px]",
+      morph
+        ? "morph-overlay"
+        : "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 ease-out-strong data-[state=open]:duration-200 data-[state=closed]:duration-150",
       className
     )}
     {...props}
@@ -28,22 +32,39 @@ const DialogOverlay = React.forwardRef<
 ))
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
+const DEFAULT_MOTION =
+  "translate-x-[-50%] translate-y-[-50%] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-300 data-[state=closed]:duration-150"
+
+/**
+ * "morph" opens the dialog out of an element (the card) and folds it back into it.
+ * It runs on CSS transitions, not keyframes, so closing mid-open reverses from wherever
+ * the panel is instead of restarting (see .morph-panel in globals.css). The caller sets
+ * --morph-x/-y (centre the dialog on the card) and --morph-t/-r/-b/-l (clip it to the
+ * card's size) and toggles data-morph="open" on the content; nothing is ever scaled,
+ * so text never distorts. The caller keeps it mounted until the close transition ends.
+ */
+const MORPH_MOTION = "inset-0 m-auto h-fit morph-panel"
+
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <DialogPortal>
-    <DialogOverlay />
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
+    morph?: boolean
+  }
+>(({ className, children, morph = false, ...props }, ref) => (
+  <DialogPortal forceMount={morph ? true : undefined}>
+    <DialogOverlay morph={morph} />
     <DialogPrimitive.Content
       ref={ref}
+      forceMount={morph ? true : undefined}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 flex flex-col gap-0 p-0 overflow-hidden max-h-[85dvh] w-[calc(100vw-1.5rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-lg border bg-background shadow-2xl dark:bg-zinc-950 dark:border-white/10 ease-[cubic-bezier(0.23,1,0.32,1)] focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-300 data-[state=closed]:duration-150",
+        "fixed left-[50%] top-[50%] z-50 flex flex-col gap-0 p-0 overflow-hidden max-h-[85dvh] w-[calc(100vw-1.5rem)] max-w-lg rounded-lg border bg-[var(--panel-bg)] shadow-2xl dark:border-white/10 ease-out-strong focus:outline-none",
+        morph ? MORPH_MOTION : DEFAULT_MOTION,
         className
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none">
+      <DialogPrimitive.Close className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out active:scale-95 hover:bg-accent hover:text-accent-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none">
         <Cross2Icon className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>

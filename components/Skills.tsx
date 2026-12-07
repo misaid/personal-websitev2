@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Tilt from "react-parallax-tilt";
 // languages
 import { TbBrandCSharp } from "react-icons/tb";
@@ -158,6 +158,20 @@ export default function Languages(): JSX.Element {
     </div>
   );
 }
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(REDUCED_MOTION);
+      mq.addEventListener("change", notify);
+      return () => mq.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+}
+
 const Boxes = ({
   icon,
   name,
@@ -170,6 +184,7 @@ const Boxes = ({
   const ref = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const reduceMotion = usePrefersReducedMotion();
 
   function handleMouseMove(event: React.MouseEvent<HTMLDivElement>) {
     const rect = ref.current?.getBoundingClientRect();
@@ -181,7 +196,14 @@ const Boxes = ({
   }
 
   return (
-    <Tilt scale={1.05} tiltReverse={true} className="w-full h-full">
+    <Tilt
+      scale={reduceMotion ? 1 : 1.02}
+      tiltEnable={!reduceMotion}
+      tiltMaxAngleX={5}
+      tiltMaxAngleY={5}
+      tiltReverse={true}
+      className="w-full h-full"
+    >
       <div
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -190,7 +212,7 @@ const Boxes = ({
         className="relative h-full w-full shadow-md rounded-lg border flex flex-col items-center justify-center p-2 sm:p-4"
       >
         <div
-          className="absolute inset-0 z-0 transition-opacity duration-300 ease-in-out rounded-lg"
+          className="absolute inset-0 z-0 transition-opacity duration-200 ease-out rounded-lg"
           style={{
             background: `radial-gradient(circle 100px at ${mousePosition.x}px ${mousePosition.y}px, rgba(255,255,255,0.2), transparent 80%)`,
             opacity: isHovered ? 1 : 0,
