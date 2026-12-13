@@ -136,7 +136,7 @@ export default function ProjectCard({
     <>
       <article
         ref={cardRef}
-        className={`relative h-full w-full shadow-md rounded-lg border row-span-5 grid [grid-template-rows:subgrid] gap-y-2 p-2 sm:p-4 transition-[transform,box-shadow,border-color] duration-200 ease-out-strong hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg motion-reduce:transform-none ${
+        className={`relative h-full w-full rounded-lg border row-span-5 grid [grid-template-rows:subgrid] gap-y-2 p-2 sm:p-4 transition-[transform,box-shadow,border-color] duration-200 ease-out-strong hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg motion-reduce:transform-none ${
           interactive
             ? "cursor-pointer has-[[data-card-open]:active]:scale-[0.985]"
             : ""

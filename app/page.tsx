@@ -5,7 +5,7 @@ import Image from "next/image";
 // Internal Imports
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Uofa from "@/components/Uofa";
-import Languages from "@/components/Skills";
+import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import { Button } from "@/components/ui/button";
 import type { Metadata } from "next";
@@ -25,7 +25,7 @@ export default function Home(): JSX.Element {
       <div className="site-container mt-5">
         <div className="flex flex-col space-y-5 mx-5 mt-24 items-center justify-center ">
           {/* User Profile */}
-          <section className="w-full mx-5 p-4 shadow-md rounded-lg border">
+          <section className="w-full mx-5 p-4 rounded-lg border">
             <div className="items-center flex flex-col sm:flex-row space-y-4 sm:space-y-0 w-full justify-center">
               <div className="flex sm:mr-4">
                 <Image
@@ -81,7 +81,7 @@ export default function Home(): JSX.Element {
 
             <div className="mt-5 flex flex-col border-t pt-5">
               <h2 className="scroll-m-20  pb-2 text-3xl font-semibold tracking-tight first:mt-0">
-                I build secure, scalable software. <span>👋</span>
+                I build and ship full-stack software.
               </h2>
               <p className="leading-7 [&:not(:first-child)]:mt-5">
                 I&apos;m Mohamed, a software developer in Edmonton. I build web
@@ -111,7 +111,7 @@ export default function Home(): JSX.Element {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="school">
-              <div className="w-full p-4 space-y-2.5 shadow-md rounded-lg border mt-2.5">
+              <div className="w-full p-4 space-y-2.5 rounded-lg border mt-2.5">
                 <div className="w-full p-4 h-full rounded-lg flex-row flex space-x-10">
                   <div className="max-w-12 w-full h-full flex flex-row items-center">
                     <Uofa />
@@ -139,7 +139,7 @@ export default function Home(): JSX.Element {
               </div>
             </TabsContent>
             <TabsContent value="workexp">
-              <div className="w-full p-4 space-y-2.5 shadow-md rounded-lg border mt-2.5">
+              <div className="w-full p-4 space-y-2.5 rounded-lg border mt-2.5">
                 <div className="w-full h-full rounded-lg flex flex-col space-y-4">
                   <div className="border-b pb-4">
                     <p className="text-sm text-muted-foreground">
@@ -153,28 +153,10 @@ export default function Home(): JSX.Element {
                     </p>
                     <ul className="my-6 ml-6 list-disc [&>li]:mt-2">
                       <li>
-                        Designed, built, and deployed two production nonprofit
-                        websites for separate clients with a Next.js frontend
-                        and Sanity CMS backend, owning requirements,
-                        implementation, and launch end to end
+                        Rebuilt an Alberta nonprofit&rsquo;s website in Next.js, TypeScript, and Sanity with CMS-driven pages for events, the gallery, and multilingual content, which raised its Lighthouse mobile performance score from 69 to 99 and accessibility from 89 to 100
                       </li>
                       <li>
-                        Delivered CMS-driven pages for events, gallery, and
-                        services, including a 36-page site offered in two
-                        languages; both sites scored 99 on Google Lighthouse for
-                        performance, accessibility, and SEO
-                      </li>
-                      <li>
-                        Architecting a school management platform for ~500
-                        students and staff (assignments, attendance, grading,
-                        enrollment, role-based dashboards) in full-stack
-                        TypeScript on PostgreSQL, Prisma, Redis, and Docker
-                      </li>
-                      <li>
-                        Implementing Google Workspace SSO, MFA, and role-based
-                        access for student, teacher, parent, and admin accounts,
-                        working directly with school staff to turn requirements
-                        into features
+                        Designed user access for a school platform planned for 500 students, staff, and parents, with Google Workspace SSO, MFA, and separate permissions for students, teachers, parents, and administrators
                       </li>
                     </ul>
                   </div>
@@ -189,27 +171,14 @@ export default function Home(): JSX.Element {
                     <p className="text-muted-foreground">Outlier</p>
                     <ul className="my-6 ml-6 list-disc [&>li]:mt-2">
                       <li>
-                        Evaluated LLM prompt-response pairs for factual
-                        accuracy, coherence, and adherence to writing-quality
-                        guidelines, applying a structured rubric across a high
-                        volume of outputs
+                        Evaluated LLM prompt-response pairs for factual accuracy, coherence, and writing-quality guidelines using a structured rubric
                       </li>
                       <li>
-                        Delivered written feedback and actionable
-                        recommendations on prompt design and model behavior,
-                        contributing to measurable improvements in response
-                        accuracy and relevance
+                        Wrote feedback and recommendations on prompt design and model behavior
                       </li>
                       <li>
-                        Selected from a pool of analysts to peer-review
-                        evaluations submitted by other reviewers, catching
-                        inconsistencies and enforcing quality standards across
-                        the team
+                        Selected to peer-review other analysts&rsquo; evaluations and enforce quality standards across the team
                       </li>
-                      {/* <li> */}
-                      {/*   Selected to peer-review work from other analysts to */}
-                      {/*   ensure accuracy, consistency, and quality of evaluations */}
-                      {/* </li> */}
                     </ul>
                   </div>
 
@@ -223,22 +192,13 @@ export default function Home(): JSX.Element {
                     <p className="text-muted-foreground">Nexzones</p>
                     <ul className="my-6 ml-6 list-disc [&>li]:mt-2">
                       <li>
-                        Built a no-code, node-based platform that streamlined
-                        daily developer operations, improving workflow
-                        efficiency by 65%
+                        Built a no-code, node-based platform that improved developer workflow efficiency by 65%
                       </li>
                       <li>
-                        Served as Scrum Master for a team of 8 student
-                        developers, successfully leading the team to deliver all
-                        project milestones on time despite tight deadlines
+                        Scrum Master for a team of 8; delivered all milestones on time
                       </li>
                       <li>
-                        Achieved 80% test coverage using Jest for unit tests and
-                        Selenium for UI tests, enhancing application reliability
-                      </li>
-                      <li>
-                        Containerized the application using Docker, simplifying
-                        deployment and ensuring cross-environment compatibility
+                        Reached 80% test coverage with Jest and Selenium; containerized the app with Docker
                       </li>
                     </ul>
                   </div>
@@ -247,13 +207,8 @@ export default function Home(): JSX.Element {
             </TabsContent>
           </Tabs>
 
-          {/* Languages */}
-          <section className="w-full min-h-[400px] h-full mx-5 p-4 shadow-md rounded-lg border mt-5">
-            <Languages />
-          </section>
-
           {/* Projects */}
-          <section className="w-full mx-5 p-4 space-y-2.5 shadow-md rounded-lg border mt-5">
+          <section className="w-full mx-5 p-4 space-y-2.5 rounded-lg border mt-5">
             <div className="w-full flex flex-row border-b pb-2 items-center">
               <div>
                 <h2 className="scroll-m-20 text-3xl font-semibold tracking-tight first:mt-0">
@@ -273,6 +228,11 @@ export default function Home(): JSX.Element {
               </div>
             </div>
             <Projects />
+          </section>
+
+          {/* Skills */}
+          <section className="w-full mx-5 p-4 rounded-lg border mt-5">
+            <Skills />
           </section>
         </div>
       </div>
